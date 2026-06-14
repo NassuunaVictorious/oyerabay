@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oyera Service Bay - Professional On-Demand Network</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-purple: #4B0082;
+            --accent-gold: #FFD700;
+            --soft-bg: #F4F3F8;
+            --glass-white: rgba(255, 255, 255, 0.85);
+        }
+
+        body {
+            background: radial-gradient(circle at top right, rgba(75, 0, 130, 0.05), transparent), 
+                        radial-gradient(circle at bottom left, rgba(255, 215, 0, 0.05), transparent), 
+                        var(--soft-bg);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #333;
+        }
+
+        /* NAVBAR & DESIGN UPGRADES */
+        .navbar {
+            background-color: var(--primary-purple);
+            box-shadow: 0 4px 20px rgba(75, 0, 130, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            color: white;
+            font-weight: 800;
+            font-size: 26px;
+            letter-spacing: -0.5px;
+            transition: 0.3s;
+        }
+        
+        .navbar-brand:hover {
+            color: var(--accent-gold);
+        }
+
+        .nav-link-custom {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 8px 16px !important;
+            border-radius: 8px;
+            transition: 0.3s ease;
+        }
+
+        .nav-link-custom:hover {
+            color: var(--accent-gold) !important;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-link-custom.active {
+            color: var(--accent-gold) !important;
+            border-bottom: 2px solid var(--accent-gold);
+            border-radius: 0;
+        }
+
+        /* ARTISTIC HERO & BLUR BUBBLES */
+        .hero-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #ffffff 0%, #fbfaff 100%);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+        }
+
+        .art-bubble {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            z-index: 0;
+            opacity: 0.4;
+        }
+        .bubble-1 { width: 250px; height: 250px; background: var(--primary-purple); top: -10%; right: -5%; }
+        .bubble-2 { width: 180px; height: 180px; background: var(--accent-gold); bottom: -5%; left: -5%; }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 80px 60px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, var(--primary-purple), #8A2BE2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .hero img {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(75, 0, 130, 0.18);
+            border: 4px solid white;
+        }
+
+        /* BOOTSTRAP UI BADGES / BUBBLES */
+        .ui-bubble {
+            background: var(--glass-white);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.6);
+            border-radius: 50px;
+            padding: 8px 18px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--primary-purple);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s ease;
+        }
+        .ui-bubble:hover {
+            transform: scale(1.05);
+            background: white;
+            box-shadow: 0 8px 20px rgba(75, 0, 130, 0.1);
+        }
+
+        /* BUTTON DESIGN */
+        .btn-custom {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, #6A0DAD 100%);
+            color: white;
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 12px;
+            border: none;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-custom:hover {
+            background: var(--accent-gold);
+            color: black;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        /* SIDEBAR LINKS */
+        .sidebar-link {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+            transition: 0.3s ease;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .sidebar-link:hover {
+            background-color: var(--accent-gold);
+            color: black;
+            padding-left: 28px;
+            font-weight: bold;
+        }
+
+        /* MODERN GRID CARDS */
+        .card-artistic {
+            border: none;
+            border-radius: 24px;
+            background: white;
+            transition: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-artistic::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 6px;
+            background: linear-gradient(90deg, var(--primary-purple), var(--accent-gold));
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .card-artistic:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(75, 0, 130, 0.08) !important;
+        }
+
+        .card-artistic:hover::before {
+            opacity: 1;
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: rgba(75, 0, 130, 0.06);
+            color: var(--primary-purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        /* HOW IT WORKS */
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-purple);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 auto 15px;
+            border: 4px solid rgba(75, 0, 130, 0.1);
+        }
+
+        .social-icons a {
+            color: #aaa;
+            font-size: 24px;
+            margin: 0 12px;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-gold);
+            transform: translateY(-4px) scale(1.1);
+        }
+
+        footer {
+            background-color: #161224;
+            color: #a29db8;
+            margin-top: 100px;
+            padding: 40px 0;
+            border-top: 4px solid var(--primary-purple);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ENHANCED INTERACTIVE NAVBAR SYSTEM -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <!-- Logo Brand -->
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            ⚡ Oyera Service Bay
+        </a>
+
+        <!-- Mobile Toggler for Navbar Content -->
+        <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbarContent" aria-controls="mainNavbarContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar Menu Elements -->
+        <div class="collapse navbar-collapse" id="mainNavbarContent">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+                <li class="nav-item">
+                    <a class="nav-link-custom active" aria-current="page" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link-custom" href="customer.html">Customer Registration</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link-custom" href="technician.html">Technician Registration</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link-custom" href="customerview.html">Data Directory</a>
+                </li>
+            </ul>
+            
+            <!-- Contextual Actions -->
+            <div class="d-flex align-items-center">
+                <button class="btn btn-warning px-4 py-2 fw-bold shadow-sm" data-bs-toggle="offcanvas" data-bs-target="#sidebar">
+                    <i class="fa-solid fa-bars-staggered me-2"></i> SIDE MENU
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- SIDEBAR -->
+<div class="offcanvas offcanvas-start bg-dark text-white" id="sidebar" tabindex="-1">
+    <div class="offcanvas-header border-bottom border-secondary py-4">
+        <h4 class="text-warning mb-0 fw-bold"><i class="fa-solid fa-compass me-2"></i> NAVIGATION</h4>
+        <button class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body pt-4">
+        <a href="index.html" class="sidebar-link bg-warning text-dark fw-bold">🏠 Dashboard Home</a>
+        <a href="customer.html" class="sidebar-link">👤 Customer Registration</a>
+        <a href="technician-registration.html" class="sidebar-link">🔧 Technician Registration</a>
+        <a href="customerview.html" class="sidebar-link">📋 Customer Display View</a>
+        <hr class="text-secondary my-4">
+    </div>
+</div>
+
+<!-- CONTAINER WRAPPER -->
+<div class="container">
+
+    <!-- HERO CONTAINER FRAME -->
+    <div class="hero-wrapper hero mt-5">
+        <div class="art-bubble bubble-1"></div>
+        <div class="art-bubble bubble-2"></div>
+        
+        <div class="row align-items-center g-5 hero-content">
+            <!-- Information Grid Block -->
+            <div class="col-lg-6">
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <span class="ui-bubble"><i class="fa-solid fa-shield-halved text-success"></i> Verified Operations</span>
+                    <span class="ui-bubble"><i class="fa-solid fa-star text-warning"></i> 4.9 Premium Rated</span>
+                </div>
+                <h1 class="display-4 fw-black mb-3">
+                    Welcome to <br><span class="gradient-text">Oyera Service Bay</span>
+                </h1>
+                <p class="lead text-muted mb-4">
+                    Instantly request and coordinate verified local professionals for technical solutions, automotive optimization, and electrical infrastructure support.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <button class="btn btn-custom btn-lg shadow" data-bs-toggle="offcanvas" data-bs-target="#sidebar">
+                        Get Started <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </button>
+                    <div class="ui-bubble py-3 px-4"><i class="fa-solid fa-users text-primary"></i> 1,200+ Active Technicians</div>
+                </div>
+            </div>
+
+            <!-- Image Asset Presentation -->
+            <div class="col-lg-6">
+                <div class="position-relative">
+                    <img src="https://images.pexels.com/photos/33814734/pexels-photo-33814734.jpeg" alt="On-site Service Professional">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIPELINE STEPS GRID UI -->
+    <div class="my-5 py-4">
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="p-3">
+                    <div class="step-number">1</div>
+                    <h5 class="fw-bold">Select Segment</h5>
+                    <p class="small text-muted">Browse core service models matched with certified specialists.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3">
+                    <div class="step-number">2</div>
+                    <h5 class="fw-bold">Verify Profile</h5>
+                    <p class="small text-muted">Examine historical project tracking and customer feedback loops.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3">
+                    <div class="step-number">3</div>
+                    <h5 class="fw-bold">Deploy Request</h5>
+                    <p class="small text-muted">Finalize bookings on-demand safely and review real-time feedback.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN INTERACTIVE SERVICES CARDS GRID -->
+    <div class="text-center mt-5 mb-4">
+        <h2 class="fw-bold display-6" style="color: var(--primary-purple);">Our Professional Service Portfolios</h2>
+        <p class="text-muted">High-performance engineering options right inside your community network</p>
+    </div>
+
+    <div class="row g-4">
+        <!-- Module 1: Mechanical Engineering -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card card-artistic h-100 shadow-sm p-4">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="icon-box"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                        <h3 class="h4 mb-3 fw-bold">Automotive Mechanic</h3>
+                        <p class="text-muted small">Comprehensive dynamic diagnostics, system optimization, preventative servicing, and fleet management architectures.</p>
+                    </div>
+                    <button class="btn btn-custom w-100 mt-4" data-bs-toggle="offcanvas" data-bs-target="#sidebar">View Service Profiles</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 2: System Operations Support -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card card-artistic h-100 shadow-sm p-4">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="icon-box"><i class="fa-solid fa-laptop-code"></i></div>
+                        <h3 class="h4 mb-3 fw-bold">IT Network Support</h3>
+                        <p class="text-muted small">Hardware deployment, complex network debugging, secure data structures protection, and configuration services.</p>
+                    </div>
+                    <button class="btn btn-custom w-100 mt-4" data-bs-toggle="offcanvas" data-bs-target="#sidebar">View Service Profiles</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 3: Electrical Architecture -->
+        <div class="col-lg-4 col-md-12">
+            <div class="card card-artistic h-100 shadow-sm p-4">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="icon-box"><i class="fa-solid fa-bolt"></i></div>
+                        <h3 class="h4 mb-3 fw-bold">Electrical Grid Infrastructure</h3>
+                        <p class="text-muted small">Industrial system distribution blueprints, emergency hazard control, structured circuitry configurations, and residential support.</p>
+                    </div>
+                    <button class="btn btn-custom w-100 mt-4" data-bs-toggle="offcanvas" data-bs-target="#sidebar">View Service Profiles</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- REFINED FOOTER SYSTEM WITH INTEGRATED CHANNELS -->
+<footer>
+    <div class="container text-center">
+        <!-- Interactive Icon Portal Link Channels -->
+        <div class="social-icons mb-4">
+            <a href="https://facebook.com" target="_blank" aria-label="Facebook Link">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://instagram.com" target="_blank" aria-label="Instagram Link">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" aria-label="LinkedIn Business Network Portal"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+        
+        <p class="mb-2 fw-bold text-white tracking-wide">OYERA SERVICE BAY SYSTEMS &copy; 2026</p>
+        <p class="mb-0 small text-muted">Advanced Responsive UI/UX Web Component Deployment Module Matrix.</p>
+    </div>
+</footer>
+
+<!-- Bootstrap JavaScript Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
